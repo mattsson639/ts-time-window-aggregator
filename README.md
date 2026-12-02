@@ -52,3 +52,10 @@ Closes the current window, if any, and emits it. After flushing, the aggregator 
 ### `Window`
 
 A window has `start` (inclusive) and `end` (exclusive) timestamps in milliseconds, plus an `events` array. `window.aggregate()` returns the sum of the event values in that window, or `0` for an empty window.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
